@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Calculo de compras</title>
+<style>
+body { background-color: #e8d5f2; font-family: Arial; text-align: center; margin-top: 40px; }
+h1 { color: #4a0072; }
+form { background: white; display: inline-block; padding: 25px; border-radius: 15px; text-align: left; }
+label { display: block; margin-top: 12px; font-weight: bold; }
+input { width: 280px; padding: 10px; margin-top: 5px; border-radius: 8px; border: 1px solid #ccc; }
+button { background-color: #7b1fa2; color: white; padding: 12px 25px; border: none; border-radius: 10px; cursor: pointer; font-size: 16px; margin-top: 15px; width: 100%; }
+.resultado { background: white; display: inline-block; padding: 15px 25px; border-radius: 10px; margin-top: 15px; text-align: left; }
+</style>
+</head>
+<body>
+<h1>Calculo de compras</h1>
+<form method="POST">
+<label>Ingresa tu nombre</label>
+<input type="text" name="nombre" required>
+<label>Ingresa tu edad</label>
+<input type="number" name="edad" required>
+<label>Ingresa la cantidad de tarros de pintura a comprar</label>
+<input type="number" name="cantidad" required>
+<br><button type="submit">Calcular</button>
+</form>
+{% if resultado %}
+<div class="resultado">
+<p><b>Nombre:</b> {{ nombre }}</p>
+<p><b>Edad:</b> {{ edad }}</p>
+<p><b>Cantidad:</b> {{ cantidad }}</p>
+<p><b>Total sin descuento:</b> ${{ total_sin }}</p>
+<p><b>Descuento:</b> ${{ descuento }}</p>
+<p><b>Total a pagar:</b> ${{ total_con }}</p>
+</div>
+{% endif %}
+<br><br><a href="/">Volver</a>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Inicio de sesión</title>
+<style>
+body { background-color: #e0f2e9; font-family: Arial; text-align: center; margin-top: 60px; }
+h1 { color: #1b5e20; }
+form { background: white; display: inline-block; padding: 25px; border-radius: 15px; text-align: left; }
+label { display: block; margin-top: 12px; font-weight: bold; }
+input { width: 280px; padding: 10px; margin-top: 5px; border-radius: 8px; border: 1px solid #ccc; }
+button { background-color: #2e9e62; color: white; padding: 12px 25px; border: none; border-radius: 10px; cursor: pointer; font-size: 16px; margin-top: 15px; width: 100%; }
+.resultado { background: white; display: inline-block; padding: 15px; border-radius: 10px; margin-top: 15px; }
+</style>
+</head>
+<body>
+<h1>Inicio de sesión</h1>
+<form method="POST">
+<label>Ingresa tu nombre</label>
+<input type="text" name="nombre" required>
+<label>Ingresa tu contraseña</label>
+<input type="password" name="contrasena" required>
+<br><button type="submit">Verificar</button>
+</form>
+{% if resultado %}
+<div class="resultado"><b>{{ resultado }}</b></div>
+{% endif %}
+<br><br><a href="/">Volver</a>
+</body>
+</html>
